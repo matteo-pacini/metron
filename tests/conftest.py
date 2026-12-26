@@ -18,7 +18,8 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
-from sqlalchemy import create_engine
+
+from custom_components.metron.db import make_engine
 
 _names = itertools.count()
 
@@ -71,7 +72,9 @@ def postgres_server() -> Iterator[str]:
 def new_database(server: str) -> Iterator[str]:
     """Create an empty database on `server`; yield its URL, then drop it."""
     name = f"test_{os.getpid()}_{next(_names)}"
-    admin = create_engine(server.format(database="postgres"), isolation_level="AUTOCOMMIT")
+    admin = make_engine(server.format(database="postgres")).execution_options(
+        isolation_level="AUTOCOMMIT"
+    )
     try:
         with admin.connect() as conn:
             conn.exec_driver_sql(f'CREATE DATABASE "{name}"')

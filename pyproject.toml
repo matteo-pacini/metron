@@ -9,8 +9,8 @@ dependencies = []
 dev = [
   "pytest-homeassistant-custom-component==0.13.375",
   "playwright==1.64.1",
-  # The Postgres driver SQLAlchemy uses by default. Home Assistant installs
-  # that run their recorder on Postgres already have it.
+  # The Postgres driver Metron uses. Home Assistant installs that run their
+  # recorder on Postgres already have it.
   "psycopg2-binary==2.9.13",
   # The frontend release Home Assistant 2026.10.4 pins, for the end-to-end tests.
   "home-assistant-frontend==20260930.5",

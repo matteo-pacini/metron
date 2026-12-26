@@ -275,6 +275,17 @@ def test_updates_with_nothing_to_change_return_the_row(db: Database) -> None:
     assert db.update_entry(999, {"kcal": 1}) is None
 
 
+def test_uses_psycopg2_for_a_postgres_url_without_a_driver() -> None:
+    engine = make_engine("postgresql://user:secret@localhost:5432/metron?sslmode=require")
+    url = engine.url.render_as_string(hide_password=False)
+    assert url == "postgresql+psycopg2://user:secret@localhost:5432/metron?sslmode=require"
+
+
+def test_keeps_the_driver_a_postgres_url_names() -> None:
+    with pytest.raises(ModuleNotFoundError, match="pg8000"):
+        make_engine("postgresql+pg8000://@/metron")
+
+
 def test_upgrades_a_version_1_database_keeping_its_entries(database_url: str) -> None:
     engine = make_engine(database_url)
     with engine.begin() as conn:
